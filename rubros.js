@@ -81,13 +81,5 @@ resumen=function(v=cur){let t=_res(v);const ds=v.rubros||{};
  (v.categorias||[]).map(c=>OLD[c]||c).forEach(c=>{const d=ds[c]||{};
   const ls=Object.entries(d).filter(([k,x])=>lleno(x));
   if(ls.length){t+=`\n${c.toUpperCase()}\n`;ls.forEach(([k,x])=>t+=`- ${k}: ${Array.isArray(x)?x.join(", "):x}\n`)}});
- return t};const _ve=vExport;vExport=function(){_ve();const c=document.createElement("div");c.className="card";c.innerHTML='<h2>Para Claude</h2><div class="sum" style="margin:0 0 10px">Copia los datos de la visita y pégalos en tu proyecto de Claude. Las fotos están en la carpeta de la visita en Drive.</div><button class="btn or" id="cc">Copiar para Claude</button>';$("#app").appendChild(c);$("#cc").onclick=async()=>{const t="Prepara el informe de visita y la cotización de esta visita técnica con mis plantillas.
-
-"+resumen()+"
-Carpeta en Drive: Visitas a terreno / "+cur.tipo+" / "+(cur.carpeta||"(aún sin enviar)")+"
-";try{await navigator.clipboard.writeText(t);toast("Copiado. Pégalo en tu proyecto de Claude")}catch(e){try{await navigator.share({text:t})}catch(x){toast("No se pudo copiar")}}}};const _ve=vExport;vExport=function(){_ve();const c=document.createElement("div");c.className="card";c.innerHTML='<h2>Para Claude</h2><div class="sum" style="margin:0 0 10px">Copia los datos de la visita y pégalos en tu proyecto de Claude. Las fotos están en la carpeta de la visita en Drive.</div><button class="btn or" id="cc">Copiar para Claude</button>';$("#app").appendChild(c);$("#cc").onclick=async()=>{const t="Prepara el informe de visita y la cotización de esta visita técnica con mis plantillas.
-
-"+resumen()+"
-Carpeta en Drive: Visitas a terreno / "+cur.tipo+" / "+(cur.carpeta||"(aún sin enviar)")+"
-";try{await navigator.clipboard.writeText(t);toast("Copiado. Pégalo en tu proyecto de Claude")}catch(e){try{await navigator.share({text:t})}catch(x){toast("No se pudo copiar")}}}};
+ return t};const _ve=vExport;vExport=function(){_ve();const c=document.createElement("div");c.className="card";c.innerHTML='<h2>Para Claude</h2><div class="sum" style="margin:0 0 10px">Copia los datos de la visita y pégalos en tu proyecto de Claude. Las fotos están en la carpeta de la visita en Drive.</div><button class="btn or" id="cc">Copiar para Claude</button>';$("#app").appendChild(c);$("#cc").onclick=async()=>{const t="Prepara el informe de visita y la cotización de esta visita técnica con mis plantillas.\n\n"+resumen()+"\nCarpeta en Drive: Visitas a terreno / "+cur.tipo+" / "+(cur.carpeta||"(aún sin enviar)")+"\n";try{await navigator.clipboard.writeText(t);toast("Copiado. Pégalo en tu proyecto de Claude")}catch(e){try{await navigator.share({text:t})}catch(x){toast("No se pudo copiar")}}}};
 })();
