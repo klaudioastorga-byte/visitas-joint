@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0B2545">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
-<title>Visitas JOINT</title>
+<title>Visitas a terreno</title>
 <style>
 :root{--navy:#0B2545;--or:#F28C28;--bg:#F3F5F8;--card:#fff;--tx:#1b2430;--mu:#6b7686;--ok:#1e8a4c;--rd:#c0392b}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -53,7 +53,7 @@ td input{padding:7px;font-size:14px}
 </style>
 </head>
 <body>
-<header><button id="back" style="display:none">←</button><h1 id="ttl">Visitas JOINT</h1><button id="cfg" title="Conexión a Drive">⚙️</button><button id="inst" style="display:none;font-size:13px;background:var(--or);color:#111;border-radius:8px">Instalar</button></header>
+<header><button id="back" style="display:none">←</button><h1 id="ttl">Visitas a terreno</h1><button id="cfg" title="Conexión a Drive">⚙️</button><button id="inst" style="display:none;font-size:13px;background:var(--or);color:#111;border-radius:8px">Instalar</button></header>
 <main id="app"></main>
 <div id="navbar" class="nav" style="display:none"></div>
 
@@ -107,7 +107,7 @@ function guardar(){clearTimeout(saveT);const c=cur;saveT=setTimeout(()=>{if(c)DB
 
 // ============ Vistas ============
 async function home(){
- cur=null;$("#back").style.display="none";$("#ttl").textContent="Visitas JOINT";$("#navbar").style.display="none";
+ cur=null;$("#back").style.display="none";$("#ttl").textContent="Visitas a terreno";$("#navbar").style.display="none";
  const vs=await DB.all();
  $("#app").innerHTML=`<button class="btn or" id="nv">＋ Nueva visita</button><div style="height:12px"></div>
  <div class="card list">${vs.length?vs.map(v=>`<div class="it" data-id="${v.id}">
@@ -315,7 +315,7 @@ const tb64=s=>{const b=new TextEncoder().encode(s);let x="";for(let i=0;i<b.leng
 const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return s.length+":"+h};
 function estadoDrive(v){if(!CFG.get())return "Drive no configurado. Toca ⚙️ arriba para conectarlo.";
  if(v.pend)return "Pendiente de envío a Drive.";
- return v.sent?`Guardada en Drive: Visitas JOINT / ${v.sent.tipo} / ${v.carpeta}`:"Aún no enviada a Drive."}
+ return v.sent?`Guardada en Drive: Visitas a terreno / ${v.sent.tipo} / ${v.carpeta}`:"Aún no enviada a Drive."}
 async function subir(c,body){const r=await fetch(c.url,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({clave:c.clave,...body})});
  const j=await r.json();if(!j.ok)throw new Error(j.error||"error");return j}
 function filesDe(v){const {sent,pend,...base}=v,pad=i=>String(i+1).padStart(2,"0"),out=[];
@@ -350,7 +350,7 @@ function vCfg(){cur=null;$("#navbar").style.display="none";$("#back").style.disp
  <label>Clave</label><input id="ck" value="${esc(c.clave)}" autocomplete="off">
  <div style="height:10px"></div><button class="btn or" id="ct">Guardar y probar conexión</button>
  <div class="sum" id="cr"></div>
- <div class="sum">Al salir de una visita se guarda sola en Drive: Visitas JOINT / Público o Privado / una carpeta por visita. Sin señal, queda pendiente y se envía cuando vuelva la conexión.</div></div>`;
+ <div class="sum">Al salir de una visita se guarda sola en Drive: Visitas a terreno / Público o Privado / una carpeta por visita. Sin señal, queda pendiente y se envía cuando vuelva la conexión.</div></div>`;
  $("#ct").onclick=async()=>{const n={url:$("#cu").value.trim(),clave:$("#ck").value.trim()};CFG.set(n);$("#cr").textContent="Probando…";
   try{const j=await subir(n,{accion:"ping"});$("#cr").textContent="✅ Conectado. Carpeta en Drive: "+j.carpeta;syncPend()}catch(e){$("#cr").textContent="❌ No se pudo conectar: "+e.message}}}
 $("#cfg").onclick=vCfg;
